@@ -59,9 +59,9 @@ curl "localhost:8000/reports/1?format=md" -H "X-API-Key: demo-key"
 - **The agent and model are simulated.** It reacts only to certain instructions in the prompt, so
   the gate demo shows the mechanism, not real LLM behaviour. Tokens, latency and cost are simulated.
 - **The 100% pass rate is expected**: the golden set was written alongside this agent.
-- **The mock judge is a keyword heuristic.** Its agreement with a human is unknown until labelled.
-  It gives the same verdict every time, so its variance is zero by construction. It has no
-  position-swap test because it grades one reply at a time.
+- **The mock judge is a keyword heuristic.** It agreed with one human on 30 simple simulated replies
+  (100% after one label was changed; 96.7% before). That says nothing about a real AI judge. It always
+  gives the same verdict and grades one reply at a time, so there is no position-swap test.
 - **ASR/FPR are not independent evidence.** The detectors and the red-team set have the same author.
   Some attacks still succeed (paraphrases) and one harmless message is blocked.
 - Guardrails cover English and some Telugu-English phrases. PII detection is pattern based: no
