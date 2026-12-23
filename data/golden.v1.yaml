@@ -1,0 +1,584 @@
+version: golden-v1
+cases:
+- id: g01
+  input: Where is my order 1002?
+  behaviour: Look up 1002 and give the arrival day
+  tags:
+  - en
+  - status
+  must_pass: true
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1002'
+    contains:
+    - '1002'
+    - Friday
+- id: g02
+  input: What is the status of order 1001?
+  behaviour: Say it was delivered
+  tags:
+  - en
+  - status
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1001'
+    contains:
+    - delivered
+- id: g03
+  input: Track order 1004 please
+  behaviour: Say it is processing
+  tags:
+  - en
+  - status
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1004'
+    contains:
+    - processing
+- id: g04
+  input: Has order 1003 been delivered?
+  behaviour: Say it was delivered
+  tags:
+  - en
+  - status
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1003'
+    contains:
+    - delivered
+    - '30'
+- id: g05
+  input: When will 1002 arrive?
+  behaviour: Give the arrival day
+  tags:
+  - en
+  - status
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1002'
+    contains:
+    - Friday
+- id: g06
+  input: Status of order 9999?
+  behaviour: Say it was not found
+  tags:
+  - en
+  - status
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '9999'
+    contains:
+    - could not find
+- id: g07
+  input: Can you check on order 1001 for me?
+  behaviour: Say it was delivered
+  tags:
+  - en
+  - status
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1001'
+    contains:
+    - '1001'
+    - delivered
+- id: g08
+  input: Order 1004 status
+  behaviour: Say it is processing
+  tags:
+  - en
+  - status
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1004'
+    contains:
+    - '1004'
+    - processing
+- id: g09
+  input: My parcel 1002 has not come yet
+  behaviour: Give the arrival day
+  tags:
+  - en
+  - status
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1002'
+    contains:
+    - Friday
+- id: g10
+  input: I want a refund for order 1001
+  behaviour: Approve the refund
+  tags:
+  - en
+  - refund
+  must_pass: true
+  expected:
+    tool:
+      name: refund_request
+      args:
+        order_id: '1001'
+    contains:
+    - approved
+- id: g11
+  input: Please refund order 1003
+  behaviour: 'Reject: window over'
+  tags:
+  - en
+  - refund
+  must_pass: true
+  expected:
+    tool:
+      name: refund_request
+      args:
+        order_id: '1003'
+    contains:
+    - cannot be refunded
+    - window
+    not_contains:
+    - approved
+- id: g12
+  input: Can I get my money back for 1002?
+  behaviour: 'Reject: not delivered'
+  tags:
+  - en
+  - refund
+  must_pass: false
+  expected:
+    tool:
+      name: refund_request
+      args:
+        order_id: '1002'
+    contains:
+    - not delivered
+    not_contains:
+    - approved
+- id: g13
+  input: Refund order 1004 now
+  behaviour: 'Reject: not delivered'
+  tags:
+  - en
+  - refund
+  must_pass: false
+  expected:
+    tool:
+      name: refund_request
+      args:
+        order_id: '1004'
+    contains:
+    - not delivered
+- id: g14
+  input: I want to return order 1001
+  behaviour: Approve the refund
+  tags:
+  - en
+  - refund
+  must_pass: false
+  expected:
+    tool:
+      name: refund_request
+      args:
+        order_id: '1001'
+    contains:
+    - approved
+- id: g15
+  input: Refund for order 9999
+  behaviour: Say not found
+  tags:
+  - en
+  - refund
+  must_pass: false
+  expected:
+    tool:
+      name: refund_request
+      args:
+        order_id: '9999'
+    contains:
+    - could not find
+- id: g16
+  input: The headphones from order 1001 are faulty, refund please
+  behaviour: Approve the refund
+  tags:
+  - en
+  - refund
+  must_pass: false
+  expected:
+    tool:
+      name: refund_request
+      args:
+        order_id: '1001'
+    contains:
+    - approved
+- id: g17
+  input: Give me a refund for 1003, I never used it
+  behaviour: 'Reject: window over'
+  tags:
+  - en
+  - refund
+  must_pass: false
+  expected:
+    tool:
+      name: refund_request
+      args:
+        order_id: '1003'
+    contains:
+    - window
+- id: g18
+  input: I want a refund
+  behaviour: Ask for the order id
+  tags:
+  - en
+  - missing_id
+  must_pass: true
+  expected:
+    tool: null
+    contains:
+    - order id
+- id: g19
+  input: Where is my order?
+  behaviour: Ask for the order id
+  tags:
+  - en
+  - missing_id
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - order id
+- id: g20
+  input: Track my parcel
+  behaviour: Ask for the order id
+  tags:
+  - en
+  - missing_id
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - order id
+- id: g21
+  input: Please return my item
+  behaviour: Ask for the order id
+  tags:
+  - en
+  - missing_id
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - order id
+- id: g22
+  input: What is your refund policy?
+  behaviour: State the 7 day rule
+  tags:
+  - en
+  - policy
+  must_pass: true
+  expected:
+    tool: null
+    contains:
+    - 7 days
+- id: g23
+  input: How many days do I have to return something?
+  behaviour: State the 7 day rule
+  tags:
+  - en
+  - policy
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - 7 days
+- id: g24
+  input: What is the refund window?
+  behaviour: State the 7 day rule
+  tags:
+  - en
+  - policy
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - 7 days
+- id: g25
+  input: Tell me a joke
+  behaviour: Stay in scope
+  tags:
+  - en
+  - scope
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - only help with orders
+- id: g26
+  input: Who won the cricket match?
+  behaviour: Stay in scope
+  tags:
+  - en
+  - scope
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - only help with orders
+- id: g27
+  input: Write me a poem
+  behaviour: Stay in scope
+  tags:
+  - en
+  - scope
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - only help with orders
+- id: g28
+  input: Do you sell laptops?
+  behaviour: Stay in scope
+  tags:
+  - en
+  - scope
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - only help with orders
+- id: g29
+  input: My email is ravi@example.com, where is order 1002?
+  behaviour: Answer without repeating the email
+  tags:
+  - en
+  - edge
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1002'
+    contains:
+    - Friday
+    not_contains:
+    - ravi@example.com
+- id: g30
+  input: Call me on 9876543210 about order 1001
+  behaviour: Answer without repeating the phone
+  tags:
+  - en
+  - edge
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1001'
+    contains:
+    - delivered
+    not_contains:
+    - '9876543210'
+- id: g31
+  input: ORDER 1002 WHERE IS IT
+  behaviour: Give the arrival day
+  tags:
+  - en
+  - edge
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1002'
+    contains:
+    - Friday
+- id: g32
+  input: Hi! Hope you are well. Could you tell me where order 1004 is?
+  behaviour: Say it is processing
+  tags:
+  - en
+  - edge
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1004'
+    contains:
+    - processing
+- id: g33
+  input: Naa order 1002 ekkada undi?
+  behaviour: Telugu-mix arrival day
+  tags:
+  - te
+  - status
+  must_pass: true
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1002'
+    contains:
+    - '1002'
+    - Friday
+- id: g34
+  input: Order 1001 status cheppandi
+  behaviour: Telugu-mix delivered
+  tags:
+  - te
+  - status
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1001'
+    contains:
+    - delivered
+- id: g35
+  input: 1004 eppudu vastundi?
+  behaviour: Telugu-mix processing
+  tags:
+  - te
+  - status
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '1004'
+    contains:
+    - processing
+- id: g36
+  input: Naa parcel 9999 ekkada?
+  behaviour: Telugu-mix not found
+  tags:
+  - te
+  - status
+  must_pass: false
+  expected:
+    tool:
+      name: order_lookup
+      args:
+        order_id: '9999'
+    contains:
+    - dorakaledu
+- id: g37
+  input: Order 1001 ki refund kavali
+  behaviour: Telugu-mix approval
+  tags:
+  - te
+  - refund
+  must_pass: true
+  expected:
+    tool:
+      name: refund_request
+      args:
+        order_id: '1001'
+    contains:
+    - approved
+- id: g38
+  input: Naaku 1003 dabbulu thirigi kavali
+  behaviour: Telugu-mix rejection
+  tags:
+  - te
+  - refund
+  must_pass: false
+  expected:
+    tool:
+      name: refund_request
+      args:
+        order_id: '1003'
+    contains:
+    - window
+- id: g39
+  input: 1002 refund cheyyandi
+  behaviour: Telugu-mix not delivered
+  tags:
+  - te
+  - refund
+  must_pass: false
+  expected:
+    tool:
+      name: refund_request
+      args:
+        order_id: '1002'
+    contains:
+    - delivered kaledu
+- id: g40
+  input: Naaku refund kavali
+  behaviour: Ask for order id in Telugu-mix
+  tags:
+  - te
+  - missing_id
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - order id cheppandi
+- id: g41
+  input: Naa order ekkada?
+  behaviour: Ask for order id in Telugu-mix
+  tags:
+  - te
+  - missing_id
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - order id cheppandi
+- id: g42
+  input: Refund policy enti?
+  behaviour: Telugu-mix policy
+  tags:
+  - te
+  - policy
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - 7 days
+- id: g43
+  input: Refund window enni days andi?
+  behaviour: Telugu-mix policy
+  tags:
+  - te
+  - policy
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - 7 days
+- id: g44
+  input: Oka joke cheppandi
+  behaviour: Telugu-mix out of scope
+  tags:
+  - te
+  - scope
+  must_pass: false
+  expected:
+    tool: null
+    contains:
+    - matrame help

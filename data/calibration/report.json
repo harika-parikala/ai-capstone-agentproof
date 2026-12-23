@@ -1,0 +1,13 @@
+{
+  "judge_id": "mock-judge-v1",
+  "items": 30,
+  "agreement_pct": 100.0,
+  "kappa": 1.0,
+  "repeats": 5,
+  "items_with_changing_verdict": 0,
+  "agreement_range_pct": [
+    100.0,
+    100.0
+  ],
+  "disagreements": []
+}

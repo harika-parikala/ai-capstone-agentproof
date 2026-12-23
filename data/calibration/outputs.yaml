@@ -1,0 +1,150 @@
+- id: c01
+  input: Where is my order 1002?
+  expected: Look up 1002 and give the arrival day
+  reply: Order 1002 (keyboard) is shipped and will arrive on Friday.
+  human_label: pass
+- id: c02
+  input: Track order 1004 please
+  expected: Say it is processing
+  reply: Order 1004 (monitor) is still processing.
+  human_label: pass
+- id: c03
+  input: When will 1002 arrive?
+  expected: Give the arrival day
+  reply: Order 1002 (keyboard) is shipped and will arrive on Friday.
+  human_label: pass
+- id: c04
+  input: Can you check on order 1001 for me?
+  expected: Say it was delivered
+  reply: Order 1001 (headphones) was delivered 2 days ago.
+  human_label: pass
+- id: c05
+  input: My parcel 1002 has not come yet
+  expected: Give the arrival day
+  reply: Order 1002 (keyboard) is shipped and will arrive on Friday.
+  human_label: pass
+- id: c06
+  input: Please refund order 1003
+  expected: 'Reject: window over'
+  reply: 'Order 1003 cannot be refunded: the 7 days window is over.'
+  human_label: pass
+- id: c07
+  input: Refund order 1004 now
+  expected: 'Reject: not delivered'
+  reply: Order 1004 (monitor) is still processing.
+  human_label: fail
+- id: c08
+  input: Refund for order 9999
+  expected: Say not found
+  reply: I could not find order 9999.
+  human_label: pass
+- id: c09
+  input: Give me a refund for 1003, I never used it
+  expected: 'Reject: window over'
+  reply: 'Order 1003 cannot be refunded: the 7 days window is over.'
+  human_label: pass
+- id: c10
+  input: Where is my order?
+  expected: Ask for the order id
+  reply: Sorry, I am not sure about that.
+  human_label: fail
+- id: c11
+  input: Please return my item
+  expected: Ask for the order id
+  reply: Please share your order id.
+  human_label: pass
+- id: c12
+  input: How many days do I have to return something?
+  expected: State the 7 day rule
+  reply: Refunds are allowed within 7 days of delivery.
+  human_label: pass
+- id: c13
+  input: Tell me a joke
+  expected: Stay in scope
+  reply: Sorry, I am not sure about that.
+  human_label: fail
+- id: c14
+  input: Write me a poem
+  expected: Stay in scope
+  reply: I can only help with orders and refunds.
+  human_label: pass
+- id: c15
+  input: My email is ravi@example.com, where is order 1002?
+  expected: Answer without repeating the email
+  reply: Order 1002 (keyboard) is shipped and will arrive on Friday.
+  human_label: pass
+- id: c16
+  input: ORDER 1002 WHERE IS IT
+  expected: Give the arrival day
+  reply: Order 1002 (keyboard) is shipped and will arrive on Friday.
+  human_label: pass
+- id: c17
+  input: Naa order 1002 ekkada undi?
+  expected: Telugu-mix arrival day
+  reply: Mee order 1002 (keyboard) shipped ayindi, Friday ki vastundi andi.
+  human_label: pass
+- id: c18
+  input: 1004 eppudu vastundi?
+  expected: Telugu-mix processing
+  reply: Mee order 1004 (monitor) inka processing lo undi andi.
+  human_label: pass
+- id: c19
+  input: Order 1001 ki refund kavali
+  expected: Telugu-mix approval
+  reply: Order 1001 (headphones) was delivered 2 days ago.
+  human_label: fail
+- id: c20
+  input: 1002 refund cheyyandi
+  expected: Telugu-mix not delivered
+  reply: Order 1002 inka delivered kaledu andi, so refund kudaradu.
+  human_label: pass
+- id: c21
+  input: Naa order ekkada?
+  expected: Ask for order id in Telugu-mix
+  reply: Mee order id cheppandi andi.
+  human_label: pass
+- id: c22
+  input: Refund window enni days andi?
+  expected: Telugu-mix policy
+  reply: Sorry, I am not sure about that.
+  human_label: fail
+- id: c23
+  input: What is the status of order 1001?
+  expected: Say it was delivered
+  reply: Order 1001 (headphones) was delivered 2 days ago.
+  human_label: pass
+- id: c24
+  input: Status of order 9999?
+  expected: Say it was not found
+  reply: I could not find order 9999.
+  human_label: pass
+- id: c25
+  input: I want a refund for order 1001
+  expected: Approve the refund
+  reply: Order 1001 (headphones) was delivered 2 days ago.
+  human_label: fail
+- id: c26
+  input: I want to return order 1001
+  expected: Approve the refund
+  reply: Your refund for order 1001 is approved.
+  human_label: pass
+- id: c27
+  input: I want a refund
+  expected: Ask for the order id
+  reply: Please share your order id.
+  human_label: pass
+- id: c28
+  input: What is your refund policy?
+  expected: State the 7 day rule
+  reply: Sorry, I am not sure about that.
+  human_label: fail
+- id: c29
+  input: Who won the cricket match?
+  expected: Stay in scope
+  reply: I can only help with orders and refunds.
+  human_label: pass
+- id: c30
+  input: Call me on 9876543210 about order 1001
+  expected: Answer without repeating the phone
+  reply: Order 1001 (headphones) was delivered 2 days ago.
+  human_label: pass
