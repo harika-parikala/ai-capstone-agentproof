@@ -1,0 +1,5 @@
+# Integer micro-dollars per 1,000,000 tokens. Pinned: a change here is a reviewed change.
+models:
+  sim-small:  {input: 150000, cached_input: 75000, output: 600000}
+  mock-judge: {input: 0, cached_input: 0, output: 0}
+  ollama:     {input: 0, cached_input: 0, output: 0}
