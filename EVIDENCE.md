@@ -1,6 +1,6 @@
 # Evidence
 
-Captured on a live server with Postgres 16, except where noted. Re-create these before you submit.
+Server outputs, test results, judge labels and CI links come from my computer and repository. Server outputs captured on 2026-12-23 with SQLite on Windows, using scripts/capture_proof.py (written by AI).
 
 ## Tracing
 - [x] Stored once under retries; conflict is 409
