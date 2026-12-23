@@ -103,8 +103,12 @@ tests/test_probes.py::test_concurrency_limit_429_and_idempotency_key PASSED [ 68
 ```
 
 ## Gate, data, docs
-- [ ] CLI fails on regression and passes on a clean change; both CI runs linked
-Local runs are below. **Still needed:** push to GitHub and paste both Actions run links.
+- [x] CLI/Action fails on regression and passes on a clean change; both runs linked
+
+- Bad prompt (gate fails): https://github.com/harika-parikala/ai-capstone-agentproof/pull/1
+- Clean change (gate passes): https://github.com/harika-parikala/ai-capstone-agentproof/pull/2
+
+Local runs are below.
 
 Bad prompt:
 ```
