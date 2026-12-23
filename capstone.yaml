@@ -1,0 +1,14 @@
+run: pip install -e . && python -m uvicorn agentproof.api:app --port 8000
+seed: python -m agentproof.cli seed
+test: pip install -e ".[dev]" && python -m pytest -q
+base_url: http://localhost:8000
+auth: {header: X-API-Key, value: demo-key}
+endpoints:
+  health: GET /health
+  ingest: POST /traces
+  trace: GET /traces/{trace_id}
+  guardrail: POST /guardrails/check
+  eval_start: POST /eval-runs
+  eval_status: GET /eval-runs/{run_id}
+  report: GET /reports/{run_id}
+  budget: GET /budget

@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: agentproof
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only}
+      POSTGRES_DB: agentproof
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentproof"]
+      interval: 3s
+      retries: 20
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://agentproof:${POSTGRES_PASSWORD:-local-only}@db:5432/agentproof
+      DEMO_API_KEY: ${DEMO_API_KEY:-demo-key}
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
